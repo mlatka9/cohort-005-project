@@ -1,6 +1,5 @@
 export type NoteDraftState = {
   length: number;
-  remaining: number;
   tooLong: boolean;
   canSave: boolean;
 };
@@ -15,7 +14,6 @@ export function describeDraft(
   const tooLong = length > maxLength;
   return {
     length,
-    remaining: maxLength - length,
     tooLong,
     canSave: length > 0 && !tooLong && trimmed !== savedBody.trim(),
   };
